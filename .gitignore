@@ -1,0 +1,8 @@
+# Build artifacts
+game.build/
+game.dist/
+game.onefile-build/
+
+#Build...s
+*.exe
+*.appimage
