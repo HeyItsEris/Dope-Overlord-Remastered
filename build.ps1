@@ -1,12 +1,15 @@
 #! A Windows build script for Dope Overlord: Remastered
-$version = "1.1.0"
+$version = "1.0.0"
 # The World as we know it
 $langGameTitle = "Dope Overlord: Remastered"
+$langGameExecutable = "DopeOverlordRemastered"
 $langGameCreator = "Eris"
 # Messages from the stars
-$langNoPython = "You need Python to both build and run this game."
-$langNoBuildTools = "You need Nuitka to build this game."
+$langNoPython = "You need Python to both build and run $langGameTitle."
+$langNoBuildTools = "You need Nuitka to build $langGameTitle."
+$langBuildStarted = "Starting build of $langGameTitle..."
 $langBuildFailed = "Build failed. Please check the output for errors."
+$langBuildSucceeded = "Build succeeded! Enjoy $langGameTitle!"
 $langOfferInstall = "Would you like to install it now? [y/N]"
 $langOfferInstallAccepted = "Attempting to install it for you..."
 $LangOfferInstallFailed = "Installation failed. Please install the software manually."
@@ -48,13 +51,21 @@ $nuitkaArgs = @(
     "--product-version=$version",
     "--product-name=$langGameTitle",
     "--company-name=$langGameCreator",
+    "--copyright=$langGameCreator",
+    "--output-filename=$langGameExecutable",
+    "--file-description=$langGameTitle",
+    "--windows-icon-from-ico=icon.png",
+    "--enable-plugin=tk-inter",
     "--windows-console-mode=disable",
     $entryScript
 )
 # for Windows
+Write-Host $langBuildStarted -ForegroundColor Cyan
 & $weHavePython.Source @nuitkaArgs
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host $langBuildFailed -ForegroundColor Red
     exit 1
 }
+# All is well.
+Write-Host $langBuildSucceeded -ForegroundColor Green
