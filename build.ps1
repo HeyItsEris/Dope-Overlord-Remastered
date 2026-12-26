@@ -3,13 +3,16 @@
 # Messages from the stars
 $langNoPython = "You need Python to both build and run this game."
 $langNoBuildTools = "You need Nuitka to build this game."
+$langOfferInstall = "Would you like to install it now? [y/N]"
+$langOfferInstallAccepted = "Attempting to install it for you..."
+$LangOfferInstallFailed = "Installation failed. Please install the software manually."
 
 # Check for Python
 $weHavePython = Get-Command python -ErrorAction SilentlyContinue
 
 if (-not $weHavePython) {
-  Write-Host $langNoPython -ForegroundColor Red
-  exit 1
+    Write-Host $langNoPython -ForegroundColor Red
+    exit 1
 }
 
 # Check for Nuitka
@@ -17,6 +20,17 @@ if (-not $weHavePython) {
 $weHaveBuildTools = ($LASTEXITCODE -eq 0)
 
 if (-not $weHaveBuildTools) {
-  Write-Host $langNoBuildTools -ForegroundColor Red
-  exit 1
+    Write-Host $langNoBuildTools -ForegroundColor Red
+
+    $offerToInstall = Read-Host $langOfferInstall
+    if ($offerToInstall -match 'y') {
+        Write-Host $langOfferInstallAccepted -ForegroundColor Cyan
+        & $weHavePython.Source -m pip install "Nuitka[app]"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host $LangOfferInstallFailed -ForegroundColor Red
+            exit 1
+        }
+    } else {
+        exit 1
+    }
 }
