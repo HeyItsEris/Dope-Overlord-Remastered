@@ -7,3 +7,4 @@ game.onefile-build/
 *.exe
 *.appimage
 DopeOverlordRemastered
+com.eris.dope_overlord*
