@@ -4,6 +4,7 @@ $version = "1.0.0"
 $langGameTitle = "Dope Overlord: Remastered"
 $langGameExecutable = "DopeOverlordRemastered"
 $langGameCreator = "Eris"
+$langGameSPDXLicense = "LicenseRef-MIT-HumanDev"
 # Messages from the stars
 $langNoPython = "You need Python to both build and run $langGameTitle."
 $langNoBuildTools = "You need Nuitka to build $langGameTitle."
