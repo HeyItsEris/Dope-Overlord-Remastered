@@ -1,0 +1,13 @@
+# Build artifacts
+game.build/
+game.dist/
+game.onefile-build/
+game.installer-build/
+
+#Build...s
+*.exe
+*.appimage
+DopeOverlordRemastered
+#Build-AppImage
+com.eris.dope_overlord*
+*.AppImage
